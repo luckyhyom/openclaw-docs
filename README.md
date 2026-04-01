@@ -1,45 +1,43 @@
 # OpenClaw Documentation (Local Mirror)
 
-https://docs.openclaw.ai/ 의 로컬 크롤링 결과.
-필요할 때 참조/분석용으로 사용.
+https://docs.openclaw.ai/ 전체 문서를 로컬에 미러링한 저장소.
 
-## 크롤링 완료 (핵심 문서)
+## 구조
 
-### Start
-- [Getting Started](start/getting-started.md) — 설치 및 초기 설정
-- [Onboarding Wizard](start/wizard.md) — CLI 온보딩 위자드
+```
+openclaw-docs/
+├── pages/           # 원본 크롤링 결과 (374 페이지, HTML → Markdown)
+│   ├── start/       # 설치, 온보딩
+│   ├── gateway/     # Gateway 설정, 보안, 원격 접근
+│   ├── channels/    # Slack, Telegram, Discord 등 40+ 채널
+│   ├── concepts/    # 에이전트, 세션, 멀티에이전트, 메모리
+│   ├── tools/       # 내장 도구 (exec, browser, web_search 등)
+│   ├── cli/         # CLI 명령어 레퍼런스
+│   ├── providers/   # 모델 프로바이더 (Anthropic, Ollama 등)
+│   ├── plugins/     # 플러그인 SDK
+│   ├── install/     # Docker, K8s, 클라우드 설치
+│   ├── automation/  # Cron, Webhook, Polling
+│   ├── reference/   # 템플릿, 설정 레퍼런스
+│   └── ...
+├── scripts/
+│   └── crawl.js     # 크롤링 스크립트 (재실행 가능)
+└── package.json
+```
 
-### Gateway
-- [Configuration](gateway/configuration.md) — 전체 설정 가이드
-- [Remote Access](gateway/remote.md) — 원격 접근 (SSH, Tailscale)
-- [Security](gateway/security.md) — 보안, 위협 모델, 인증
-- [Troubleshooting](gateway/troubleshooting.md) — 문제 해결
+## 사용법
 
-### Channels
-- [Slack](channels/slack.md) — Slack 통합 (Socket Mode, HTTP, threading, streaming)
+### 특정 주제 찾기
+```bash
+grep -rl "키워드" pages/
+```
 
-### Concepts
-- [Features](concepts/features.md) — 전체 기능 목록
-- [Multi-Agent](concepts/multi-agent.md) — 멀티 에이전트 라우팅, 세션 격리
+### 재크롤링 (문서 업데이트 시)
+```bash
+node scripts/crawl.js
+```
 
-### Tools
-- [Overview](tools/overview.md) — 내장 도구, 프로필, 그룹
-
-## 미크롤링 (필요시 추가)
-
-사이트에 400+ 페이지 존재. 아래는 아직 크롤링하지 않은 주요 섹션:
-
-- CLI Reference (50+ 명령어)
-- Model Providers (40+ 프로바이더)
-- Automation (cron, webhooks, polling, standing orders)
-- Plugins (building, SDK, testing)
-- Install (Docker, Kubernetes, cloud platforms)
-- Channels (Telegram, WhatsApp, Discord, Signal 등 40+)
-- Nodes (iOS, Android)
-
-필요한 페이지가 있으면 `https://docs.openclaw.ai/<path>` 를 WebFetch로 추가 크롤링.
-
-## Source
-- 원본: https://docs.openclaw.ai/
-- 전체 인덱스: https://docs.openclaw.ai/llms.txt
+## 원본
+- 사이트: https://docs.openclaw.ai/
+- 인덱스: https://docs.openclaw.ai/llms.txt
 - 크롤링 날짜: 2026-04-01
+- 페이지 수: 374
