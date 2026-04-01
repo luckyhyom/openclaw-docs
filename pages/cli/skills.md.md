@@ -1,0 +1,41 @@
+<!-- Source: https://docs.openclaw.ai/cli/skills.md -->
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.openclaw.ai/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# skills
+
+# `openclaw skills`
+
+Inspect local skills and install/update skills from ClawHub.
+
+Related:
+
+* Skills system: [Skills](/tools/skills)
+* Skills config: [Skills config](/tools/skills-config)
+* ClawHub installs: [ClawHub](/tools/clawhub)
+
+## Commands
+
+```bash  theme={"theme":{"light":"min-light","dark":"min-dark"}}
+openclaw skills search "calendar"
+openclaw skills install 
+openclaw skills install  --version 
+openclaw skills update 
+openclaw skills update --all
+openclaw skills list
+openclaw skills list --eligible
+openclaw skills info 
+openclaw skills check
+```
+
+`search`/`install`/`update` use ClawHub directly and install into the active
+workspace `skills/` directory. `list`/`info`/`check` still inspect the local
+skills visible to the current workspace and config.
+
+This CLI `install` command downloads skill folders from ClawHub. Gateway-backed
+skill dependency installs triggered from onboarding or Skills settings use the
+separate `skills.install` request path instead.
+
+Built with [Mintlify](https://mintlify.com).
